@@ -1,0 +1,2 @@
+import React from 'react';import {Coins,ArrowDownToLine,Clock3,TrendingUp} from 'lucide-react';
+export default function Wallet({data}){const items=[['Available TEST coins',data?.availableCoins??'—',Coins],['Total earnings',data?.totalEarnings??'—',TrendingUp],['Withdrawable',data?.withdrawableBalance??0,ArrowDownToLine],['Pending payouts',data?.pendingWithdrawal??0,Clock3]];return <div className="stat-grid">{items.map(([t,v,I])=><article className="stat-card" key={t}><I/><small>{t}</small><strong>{v}</strong></article>)}</div>}

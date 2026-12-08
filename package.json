@@ -1,0 +1,6 @@
+{
+  "name": "spin-king",
+  "private": true,
+  "workspaces": ["frontend", "backend"],
+  "scripts": {"test": "npm run test --workspace backend && npm run test --workspace frontend", "build": "npm run build --workspace frontend"}
+}

@@ -1,0 +1,2 @@
+import React,{useEffect,useState} from 'react';import {api} from '../services/api.js';
+export default function Rewards(){const [plays,setPlays]=useState([]);useEffect(()=>{api('/games/history').then(x=>setPlays(x.plays)).catch(()=>{});},[]);return <main className="page"><h1>Rewards history</h1>{plays.length?plays.map(x=><div className="history-row" key={x.id}><span>{x.game} reward</span><b>{x.reward_coins} TEST coins</b><time>{new Date(x.created_at).toLocaleString()}</time></div>):<p className="muted">No game activity yet. Play a free game to get started.</p>}</main>}

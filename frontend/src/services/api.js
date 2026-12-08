@@ -1,0 +1,2 @@
+let token=localStorage.getItem('sk-token')||'';export const setToken=x=>{token=x};
+export async function api(path,{method='GET',body}={}){const r=await fetch(`${import.meta.env.VITE_API_URL||'http://localhost:4000'}/api${path}`,{method,headers:{'Content-Type':'application/json',...(token?{Authorization:`Bearer ${token}`}:{})},...(body?{body:JSON.stringify(body)}:{})});const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.error||`Request failed (${r.status})`);return data}

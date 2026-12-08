@@ -1,0 +1,2 @@
+import React from 'react';import {motion} from 'framer-motion';
+const prizes=[0,1,2,5,10,20,50,100];export default function SpinWheel({busy,onSpin}){return <div className="wheel-wrap"><motion.div className="wheel" animate={{rotate:busy?1800:0}} transition={{duration:4,ease:[.12,.8,.2,1]}}>{prizes.map((v,i)=><div className="wheel-slice" key={v} style={{transform:`rotate(${i*45}deg)`}}><span>{v}</span></div>)}</motion.div><div className="wheel-pointer">▼</div><button className="gold-btn spin-btn" disabled={busy} onClick={onSpin}>{busy?'SPINNING…':'SPIN FREE'}</button></div>}

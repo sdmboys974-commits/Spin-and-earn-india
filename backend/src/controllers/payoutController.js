@@ -1,0 +1,2 @@
+import { z } from 'zod';
+export async function createPayout(req,res){ const schema=z.object({amountCoins:z.number().int().min(100).max(10000),method:z.enum(['upi','paytm']),destination:z.string().min(5).max(150),idempotencyKey:z.string().uuid()}); const p=schema.safeParse(req.body); if(!p.success)return res.status(400).json({error:'Invalid request'}); try { const {requestPayout}=await import('../services/payoutService.js'); await requestPayout(p.data); res.status(201).json({}); }catch(e){res.status(e.status||503).json({error:e.message});} }

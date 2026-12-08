@@ -1,0 +1,1 @@
+import React from 'react';export default function Refer(){return <main className="page"><h1>Invite friends</h1><section className="panel"><p>Referral rewards are disabled until anti-fraud and campaign funding rules are configured by an administrator. Your unique referral code is shown in Profile.</p></section></main>}
